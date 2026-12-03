@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://persistent.oaistatic.com/plugins/visualize/charts/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://persistent.oaistatic.com/plugins/visualize/charts/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://persistent.oaistatic.com/plugins/visualize/charts/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://persistent.oaistatic.com/plugins/visualize/charts/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://persistent.oaistatic.com/plugins/visualize/charts/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>ozon-pricing-prototype.html</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:12px;background:inherit}@media(max-width:760px){body{padding:0}}iframe{display:block;width:100%;max-width:1720px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 </head>
 <body>
@@ -1862,7 +1862,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 &lt;div id=&quot;ozon-quote-demo&quot;&gt;
   &lt;header class=&quot;oq-header&quot;&gt;
-    &lt;div class=&quot;oq-brand&quot;&gt;&lt;span class=&quot;oq-mark&quot;&gt;O&lt;/span&gt;&lt;div&gt;&lt;strong&gt;商品定价&lt;/strong&gt;&lt;span class=&quot;oq-caption&quot;&gt;人民币成本 → 卢布售价&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;oq-brand&quot;&gt;&lt;span class=&quot;oq-mark&quot;&gt;O&lt;/span&gt;&lt;div&gt;&lt;strong&gt;商品定价&lt;/strong&gt;&lt;span class=&quot;oq-caption&quot;&gt;人民币定价 · 成本与利润总览&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;span class=&quot;oq-prototype&quot;&gt;交互原型 · 示例数据&lt;/span&gt;
   &lt;/header&gt;
   &lt;nav class=&quot;oq-nav&quot; aria-label=&quot;报价工具&quot;&gt;
@@ -2011,7 +2011,17 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;div class=&quot;oq-discount&quot;&gt;&lt;label&gt;优惠比例 &lt;span&gt;&lt;input data-key=&quot;discount&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;99&quot; step=&quot;1&quot; aria-label=&quot;优惠减价百分比&quot;&gt; %&lt;/span&gt;&lt;/label&gt;&lt;div&gt;&lt;span data-discount-note&gt;优惠40%，买家付原价的60%&lt;/span&gt;&lt;span&gt;参考划线价 &lt;strong data-list-price&gt;—&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
           &lt;div class=&quot;oq-result-bottom&quot;&gt;&lt;span data-rate-caption&gt;本次采用汇率 12 RUB / CNY&lt;/span&gt;&lt;span class=&quot;oq-chip oq-warning&quot;&gt;费率待核对&lt;/span&gt;&lt;/div&gt;
         &lt;/div&gt;
-        &lt;section class=&quot;oq-shipping&quot; aria-label=&quot;物流档位与计费过程&quot;&gt;
+        
+        
+        
+        &lt;section class=&quot;oq-comparison&quot; aria-label=&quot;不同利润目标比较&quot;&gt;
+      &lt;div class=&quot;oq-section-head&quot;&gt;&lt;div&gt;&lt;h2&gt;换个价格，能赚多少&lt;/h2&gt;&lt;span&gt;下列按利润率比较；上方建议价另外满足最低单件利润。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;oq-table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;利润目标&lt;/th&gt;&lt;th&gt;人民币售价 / 元&lt;/th&gt;&lt;th&gt;卢布参考 / ₽&lt;/th&gt;&lt;th&gt;单件利润&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody data-scenarios&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+      &lt;div class=&quot;oq-legend&quot;&gt;&lt;span class=&quot;oq-band-loss&quot;&gt;亏损&lt;/span&gt;&lt;span class=&quot;oq-band-low&quot;&gt;0–10%&lt;/span&gt;&lt;span class=&quot;oq-band-mid&quot;&gt;10–20%&lt;/span&gt;&lt;span class=&quot;oq-band-good&quot;&gt;20–30%&lt;/span&gt;&lt;span class=&quot;oq-band-high&quot;&gt;≥30%&lt;/span&gt;&lt;small&gt;颜色仅表示利润区间&lt;/small&gt;&lt;/div&gt;
+    &lt;/section&gt;
+&lt;div class=&quot;oq-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;oq-primary cursor-interaction&quot; data-save&gt;保存演示报价&lt;/button&gt;&lt;span data-save-status aria-live=&quot;polite&quot;&gt;仅保存在本次演示，不同步飞书&lt;/span&gt;&lt;/div&gt;
+      &lt;/section&gt;
+&lt;aside class=&quot;oq-detail-col&quot; aria-label=&quot;物流与费用明细&quot;&gt;&lt;section class=&quot;oq-shipping&quot; aria-label=&quot;物流档位与计费过程&quot;&gt;
           &lt;div class=&quot;oq-logistics&quot;&gt;&lt;div&gt;&lt;span class=&quot;oq-eyebrow&quot;&gt;自动匹配物流&lt;/span&gt;&lt;h3 data-logistics-name&gt;OGL · 超级轻小件&lt;/h3&gt;&lt;small data-logistics-weight&gt;实重计费 · 320 克&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;oq-logistics-price&quot;&gt;&lt;strong data-logistics-fee&gt;—&lt;/strong&gt;&lt;small&gt;国际运输 / 件&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
           &lt;div class=&quot;oq-shipping-detail&quot; data-shipping-detail hidden&gt;
             &lt;p class=&quot;oq-matching-basis&quot; data-shipping-basis&gt;&lt;/p&gt;
@@ -2025,17 +2035,9 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;details class=&quot;oq-shipping-source&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;计费依据 · 2026-08-24版&lt;/summary&gt;&lt;p&gt;&lt;a href=&quot;https://global-help.ozon.com/zh/commissions/ozon-fees/ogl-rates&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Ozon官方OGL费用说明 ↗&lt;/a&gt; · 2026-11-11核对；此处保留版本，不自动同步费率。&lt;/p&gt;&lt;/details&gt;
           &lt;/div&gt;
           &lt;details class=&quot;oq-tariff-audit&quot; data-tariff-audit&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;核对官方六档规则 · 按货值＋实重匹配&lt;/summary&gt;&lt;div data-tariff-table&gt;&lt;/div&gt;&lt;p&gt;人民币合同采用CNY货值列。2,000克是 Small / Big 的分界；Premium Small / Premium Big 的分界为5,000克。体积重只用于 Big 和 Premium Big 计费。&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://cdn.ozone.ru/s3/ozon-disk-api/Partner_Delivery/OGL_ENG_CN_24_08_26_added_Pick-up_1786697358.xlsx&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;下载Ozon官方原表 ↗&lt;/a&gt; · 中国 OGL 工作表第5–16行 · 2026-08-24起生效 · 2026-11-11重新核对&lt;/p&gt;&lt;/details&gt;
-        &lt;/section&gt;
-        &lt;details class=&quot;oq-breakdown&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;查看费用明细 &lt;span&gt;每件费用如何扣除&lt;/span&gt;&lt;/summary&gt;&lt;dl data-breakdown&gt;&lt;/dl&gt;&lt;p&gt;预计利润已扣广告、售后预留和资金成本；公司固定费用与未录入税费另算。&lt;/p&gt;&lt;/details&gt;
-        &lt;details class=&quot;oq-rate-details&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;费率来源与计算口径&lt;/summary&gt;&lt;p&gt;OGL运输采用官方2026-08-24版费率。类目佣金自动查询官方中国跨境2025-12-01版 rFBS 列；公开表未单列 OGL，OGL适用性待店铺核对。银行费和提现费按经营设置及所选基数计算；未核验时标记参考试算。&lt;/p&gt;&lt;p&gt;佣金按1500 / 5000卢布分档；电子服务费示例按2%、最低15 / 最高200卢布；运输组织服务费为0.33%，按订单日期及状态判定。卢布售价向上取整后重新核算利润与档位。&lt;/p&gt;&lt;p&gt;汇率影响上架报价试算。人民币合同订单的回款风险需依据实际结算规则另行分析。&lt;/p&gt;&lt;/details&gt;
-        &lt;div class=&quot;oq-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;oq-primary cursor-interaction&quot; data-save&gt;保存演示报价&lt;/button&gt;&lt;span data-save-status aria-live=&quot;polite&quot;&gt;仅保存在本次演示，不同步飞书&lt;/span&gt;&lt;/div&gt;
-      &lt;/section&gt;
+        &lt;/section&gt;&lt;details class=&quot;oq-breakdown&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;查看费用明细 &lt;span&gt;每件费用如何扣除&lt;/span&gt;&lt;/summary&gt;&lt;dl data-breakdown&gt;&lt;/dl&gt;&lt;p&gt;预计利润已扣广告、售后预留和资金成本；公司固定费用与未录入税费另算。&lt;/p&gt;&lt;/details&gt;&lt;details class=&quot;oq-rate-details&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;费率来源与计算口径&lt;/summary&gt;&lt;p&gt;OGL运输采用官方2026-08-24版费率。类目佣金自动查询官方中国跨境2025-12-01版 rFBS 列；公开表未单列 OGL，OGL适用性待店铺核对。银行费和提现费按经营设置及所选基数计算；未核验时标记参考试算。&lt;/p&gt;&lt;p&gt;佣金按1500 / 5000卢布分档；电子服务费示例按2%、最低15 / 最高200卢布；运输组织服务费为0.33%，按订单日期及状态判定。人民币售价精确到分，并重新核算利润与物流档位。&lt;/p&gt;&lt;p&gt;汇率影响上架报价试算。人民币合同订单的回款风险需依据实际结算规则另行分析。&lt;/p&gt;&lt;/details&gt;&lt;/aside&gt;
     &lt;/div&gt;
-    &lt;section class=&quot;oq-comparison&quot; aria-label=&quot;不同利润目标比较&quot;&gt;
-      &lt;div class=&quot;oq-section-head&quot;&gt;&lt;div&gt;&lt;h2&gt;换个价格，能赚多少&lt;/h2&gt;&lt;span&gt;下列按利润率比较；上方建议价另外满足最低单件利润。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;oq-table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;利润目标&lt;/th&gt;&lt;th&gt;人民币售价 / 元&lt;/th&gt;&lt;th&gt;卢布参考 / ₽&lt;/th&gt;&lt;th&gt;单件利润&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody data-scenarios&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
-      &lt;div class=&quot;oq-legend&quot;&gt;&lt;span class=&quot;oq-band-loss&quot;&gt;亏损&lt;/span&gt;&lt;span class=&quot;oq-band-low&quot;&gt;0–10%&lt;/span&gt;&lt;span class=&quot;oq-band-mid&quot;&gt;10–20%&lt;/span&gt;&lt;span class=&quot;oq-band-good&quot;&gt;20–30%&lt;/span&gt;&lt;span class=&quot;oq-band-high&quot;&gt;≥30%&lt;/span&gt;&lt;small&gt;颜色仅表示利润区间&lt;/small&gt;&lt;/div&gt;
-    &lt;/section&gt;
+    
   &lt;/main&gt;
   &lt;section data-saved hidden class=&quot;oq-saved&quot;&gt;&lt;div class=&quot;oq-section-head&quot;&gt;&lt;h2&gt;演示报价记录&lt;/h2&gt;&lt;span&gt;保存当时的成本、汇率和结果&lt;/span&gt;&lt;/div&gt;&lt;div data-saved-list&gt;&lt;/div&gt;&lt;/section&gt;
   &lt;footer class=&quot;oq-footer&quot;&gt;报价交互方案预览 &lt;span&gt;成本、汇率、利润目标均可修改体验&lt;/span&gt;&lt;/footer&gt;
@@ -2954,7 +2956,72 @@ if(globalThis.Tweak){const design={hints:true};const tweak=new Tweak({container:
 })();
 &lt;/script&gt;
 
-&lt;/body&gt;
+&lt;style&gt;/* Wide screens show the daily workflow in three readable columns. */
+#ozon-quote-demo .oq-detail-col{display:grid;gap:14px;min-width:0;align-content:start}
+#ozon-quote-demo .oq-result-col{min-width:0;align-content:start}
+#ozon-quote-demo .oq-result-col .oq-comparison{margin-top:0}
+#ozon-quote-demo .oq-table-wrap{overflow-x:auto}
+@media(min-width:761px) and (max-width:1279px){
+ #ozon-quote-demo .oq-detail-col{grid-column:1 / -1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #ozon-quote-demo .oq-detail-col .oq-shipping{grid-row:span 2}
+}
+@media(min-width:1280px){
+ #ozon-quote-demo{border-radius:12px;font-size:13px}
+ #ozon-quote-demo .oq-header{padding:10px 20px}
+ #ozon-quote-demo .oq-brand strong{font-size:18px}
+ #ozon-quote-demo .oq-mark{width:30px;height:30px;font-size:20px}
+ #ozon-quote-demo .oq-nav{padding:0 20px}
+ #ozon-quote-demo .oq-nav button{padding:7px 0}
+ #ozon-quote-demo .oq-fxbar{margin:10px 16px 0;padding:7px 12px}
+ #ozon-quote-demo main{padding:10px 16px 16px}
+ #ozon-quote-demo .oq-mode{margin-bottom:10px}
+ #ozon-quote-demo .oq-mode button{padding:6px 12px}
+ #ozon-quote-demo .oq-columns{grid-template-columns:minmax(320px,1fr) minmax(380px,1.12fr) minmax(320px,1fr);gap:14px}
+ #ozon-quote-demo .oq-panel{padding:14px}
+ #ozon-quote-demo .oq-section-head{margin-bottom:9px}
+ #ozon-quote-demo h2{font-size:15px}
+ #ozon-quote-demo .oq-field{gap:3px}
+ #ozon-quote-demo .oq-field&gt;span{font-size:12px}
+ #ozon-quote-demo .oq-field input,#ozon-quote-demo .oq-field select{padding:6px 8px}
+ #ozon-quote-demo .oq-number input{padding:6px 0}
+ #ozon-quote-demo .oq-fields{gap:9px 10px}
+ #ozon-quote-demo .oq-wide{margin-bottom:10px}
+ #ozon-quote-demo .oq-divider{margin:11px 0}
+ #ozon-quote-demo .oq-goal{margin-top:12px;padding-top:10px}
+ #ozon-quote-demo .oq-settings{margin-top:10px;padding-top:8px}
+ #ozon-quote-demo .oq-v3-card{margin-top:10px;padding:10px 12px}
+ #ozon-quote-demo .oq-auto-rates{margin-top:7px}
+ #ozon-quote-demo .oq-current-commission{margin-top:6px}
+ #ozon-quote-demo .oq-result-top{padding:12px 16px 0}
+ #ozon-quote-demo .oq-price{padding:8px 16px 0}
+ #ozon-quote-demo .oq-price strong{font-size:40px}
+ #ozon-quote-demo .oq-cny{padding:4px 16px 0;font-size:12px}
+ #ozon-quote-demo .oq-goal-status{margin:9px 16px}
+ #ozon-quote-demo .oq-metrics{margin:0 16px 12px;padding-top:10px}
+ #ozon-quote-demo .oq-metrics strong{font-size:17px}
+ #ozon-quote-demo .oq-discount{margin:0 16px 12px;padding:9px 10px}
+ #ozon-quote-demo .oq-discount&gt;div{margin-top:5px}
+ #ozon-quote-demo .oq-result-bottom{padding:8px 16px;flex-wrap:wrap}
+ #ozon-quote-demo .oq-comparison{padding:14px}
+ #ozon-quote-demo .oq-comparison th,#ozon-quote-demo .oq-comparison td{padding:9px 4px}
+ #ozon-quote-demo .oq-comparison th{white-space:normal}
+ #ozon-quote-demo .oq-legend{gap:8px;margin-top:10px}
+ #ozon-quote-demo .oq-logistics{padding:12px 14px}
+ #ozon-quote-demo .oq-logistics h3{font-size:13px}
+ #ozon-quote-demo .oq-logistics-price strong{font-size:18px}
+ #ozon-quote-demo .oq-shipping-detail{padding:0 14px 12px}
+ #ozon-quote-demo .oq-shipping-rules{margin:8px 0;gap:4px}
+ #ozon-quote-demo .oq-shipping-fees{padding:8px 0;margin:8px 0}
+ #ozon-quote-demo .oq-shipping-equation{padding:9px 10px;margin:8px 0}
+ #ozon-quote-demo .oq-breakdown{padding:12px 14px}
+ #ozon-quote-demo .oq-breakdown dl{gap:5px;margin:8px 0;font-size:11px}
+ #ozon-quote-demo .oq-actions{gap:6px}
+ #ozon-quote-demo .oq-primary{padding:9px 16px}
+ #ozon-quote-demo .oq-footer{padding:8px 16px}
+}
+&lt;/style&gt;&lt;script&gt;
+(()=&gt;{const wide=matchMedia(&quot;(min-width:1280px)&quot;);const fees=document.querySelector(&quot;#ozon-quote-demo .oq-breakdown&quot;);const update=()=&gt;{if(fees)fees.open=wide.matches;};update();wide.addEventListener(&quot;change&quot;,update);})();
+&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe>
 
