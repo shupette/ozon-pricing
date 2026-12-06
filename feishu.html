@@ -1865,7 +1865,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;oq-brand&quot;&gt;&lt;span class=&quot;oq-mark&quot;&gt;O&lt;/span&gt;&lt;div&gt;&lt;strong&gt;商品定价&lt;/strong&gt;&lt;span class=&quot;oq-caption&quot;&gt;人民币定价 · 成本与利润总览&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;span class=&quot;oq-prototype&quot;&gt;交互原型 · 示例数据&lt;/span&gt;
   &lt;/header&gt;
-  &lt;nav class=&quot;oq-nav&quot; aria-label=&quot;报价工具&quot;&gt;
+  &lt;nav class=&quot;oq-nav&quot; aria-label=&quot;报价工具&quot;&gt;&lt;button type=&quot;button&quot; data-page=&quot;packing&quot; aria-pressed=&quot;false&quot;&gt;拆包／合包评估&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;oq-nav-active cursor-interaction&quot; data-page=&quot;calculator&quot; aria-pressed=&quot;true&quot;&gt;定价计算&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;saved&quot; aria-pressed=&quot;false&quot;&gt;报价记录 &lt;span data-count&gt;0&lt;/span&gt;&lt;/button&gt;
   &lt;/nav&gt;
@@ -2048,7 +2048,21 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;/div&gt;
     
   &lt;/main&gt;
-  &lt;section data-saved hidden class=&quot;oq-saved&quot;&gt;&lt;div class=&quot;oq-section-head&quot;&gt;&lt;h2&gt;报价记录&lt;/h2&gt;&lt;span&gt;保存时的成本、汇率和结果；完整档案在飞书&lt;/span&gt;&lt;/div&gt;&lt;div data-saved-list&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;section class=&quot;oq-packing&quot; data-packing hidden&gt;
+ &lt;div class=&quot;oq-section-head&quot;&gt;&lt;div&gt;&lt;h2&gt;拆包／合包利润评估&lt;/h2&gt;&lt;p&gt;同一订单、相同商品和售价，比较全拆、全合与手动分组。所有金额为人民币。&lt;/p&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; data-pack-save&gt;保存本机评估&lt;/button&gt;&lt;/div&gt;
+ &lt;p class=&quot;oq-pack-warning&quot;&gt;首版最多20件。当前使用2026-08-24版OGL参考运价；可执行性需在OGL后台确认。包装估算与实测结果会分开标记。&lt;/p&gt;
+ &lt;div class=&quot;oq-pack-toolbar&quot;&gt;&lt;button type=&quot;button&quot; data-pack-new&gt;新建空白评估&lt;/button&gt;&lt;button type=&quot;button&quot; data-pack-demo&gt;载入演示&lt;/button&gt;&lt;button type=&quot;button&quot; data-pack-import&gt;加入当前单件报价&lt;/button&gt;&lt;button type=&quot;button&quot; data-pack-add&gt;添加商品&lt;/button&gt;&lt;span data-pack-save-status role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+ &lt;label class=&quot;oq-field&quot;&gt;&lt;span&gt;评估名称&lt;/span&gt;&lt;input data-pack-common=&quot;title&quot; type=&quot;text&quot; maxlength=&quot;80&quot;&gt;&lt;/label&gt;
+ &lt;h3&gt;① 商品清单&lt;/h3&gt;&lt;p&gt;重量填写商品＋必须保留的内包装，不含发货外箱。采购寄广州运费在整单设置中只计一次。&lt;/p&gt;
+ &lt;div class=&quot;oq-pack-scroll&quot;&gt;&lt;table class=&quot;oq-pack-items&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;商品&lt;/th&gt;&lt;th&gt;数量&lt;/th&gt;&lt;th&gt;单价 ¥&lt;/th&gt;&lt;th&gt;单件采购 ¥&lt;/th&gt;&lt;th&gt;商品＋内包装 g&lt;/th&gt;&lt;th&gt;按件处理 ¥&lt;/th&gt;&lt;th&gt;三档佣金 %：≤1500₽／≤5000₽／＞5000₽&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody data-pack-items&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;details class=&quot;oq-pack-settings&quot;&gt;&lt;summary&gt;② 整单费用与税务情景（请核实）&lt;/summary&gt;&lt;div class=&quot;oq-pack-fields&quot; data-pack-common-fields&gt;&lt;/div&gt;&lt;p&gt;佣金按每件商品单价和所属费率计算，不按合包总货值改档。新增税费按整单情景计算，不假定拆包可以少缴税。这里只做情景比较，尚未接入新税制正式扣款规则。&lt;/p&gt;&lt;/details&gt;
+ &lt;details class=&quot;oq-pack-settings&quot;&gt;&lt;summary&gt;③ 手动分组：把每件商品分配到包裹&lt;/summary&gt;&lt;div data-pack-assignment&gt;&lt;/div&gt;&lt;/details&gt;
+ &lt;h3&gt;④ 填写各方案的真实包装&lt;/h3&gt;&lt;p&gt;长宽高单位为厘米；实重可留空，模型先用商品重量合计＋外包装重量估算。缺少尺寸时不会生成利润排名。&lt;/p&gt;
+ &lt;div class=&quot;oq-pack-plans&quot; data-pack-plans&gt;&lt;/div&gt;
+ &lt;h3&gt;⑤ 整单利润对比&lt;/h3&gt;&lt;p data-pack-recommendation role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;oq-pack-scroll&quot;&gt;&lt;table class=&quot;oq-pack-results&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;方案&lt;/th&gt;&lt;th&gt;包数&lt;/th&gt;&lt;th&gt;国际运费&lt;/th&gt;&lt;th&gt;电子服务费&lt;/th&gt;&lt;th&gt;包材＋按包处理&lt;/th&gt;&lt;th&gt;整单税费&lt;/th&gt;&lt;th&gt;预计利润&lt;/th&gt;&lt;th&gt;比全拆多赚&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody data-pack-results&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;div data-pack-details&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section data-saved hidden class=&quot;oq-saved&quot;&gt;&lt;div class=&quot;oq-section-head&quot;&gt;&lt;h2&gt;报价记录&lt;/h2&gt;&lt;span&gt;保存时的成本、汇率和结果；完整档案在飞书&lt;/span&gt;&lt;/div&gt;&lt;div data-saved-list&gt;&lt;/div&gt;&lt;/section&gt;
   &lt;footer class=&quot;oq-footer&quot;&gt;报价交互方案预览 &lt;span&gt;成本、汇率、利润目标均可修改体验&lt;/span&gt;&lt;/footer&gt;
 &lt;/div&gt;
 &lt;style&gt;
@@ -2266,7 +2280,7 @@ function renderSaved(){ $(&#x27;[data-count]&#x27;).textContent=saved.length;$(&
 function render(){
   renderCategory();
   const packageProblem=renderPackage();renderTariffAudit();
-  $(&#x27;[data-calculator]&#x27;).hidden=page!==&#x27;calculator&#x27;;$(&#x27;[data-saved]&#x27;).hidden=page!==&#x27;saved&#x27;;
+  $(&#x27;[data-packing]&#x27;).hidden=page!==&#x27;packing&#x27;;if(page===&#x27;packing&#x27;)renderPacking();$(&#x27;[data-calculator]&#x27;).hidden=page!==&#x27;calculator&#x27;;$(&#x27;[data-saved]&#x27;).hidden=page!==&#x27;saved&#x27;;
   for(const b of $$(&#x27;[data-page]&#x27;)){b.setAttribute(&#x27;aria-pressed&#x27;,b.dataset.page===page);b.classList.toggle(&#x27;oq-nav-active&#x27;,b.dataset.page===page);}
   for(const b of $$(&#x27;[data-mode]&#x27;))b.setAttribute(&#x27;aria-pressed&#x27;,b.dataset.mode===mode);
   $(&#x27;[data-target-fields]&#x27;).hidden=mode!==&#x27;target&#x27;;$(&#x27;[data-price-fields]&#x27;).hidden=mode!==&#x27;price&#x27;;
@@ -2416,6 +2430,147 @@ root.addEventListener(&#x27;click&#x27;,e=&gt;{
  values.actualCategory=row[2].split(&#x27; / &#x27;).slice(0,-1).join(&#x27; / &#x27;);values.actualType=row[3];
  syncV3();render();persist();
 });
+
+const PACKING_VERSION=&#x27;packing-2026-12-06-v1&#x27;;
+const number=(v,label,min=0)=&gt;{if(v===&#x27;&#x27;||v===null||v===undefined||!Number.isFinite(+v)||+v&lt;min)throw Error(label+&#x27;需填写有效数值&#x27;);return +v;};
+function packingUnits(state){
+ const seen=new Set(),units=[];
+ if(!Array.isArray(state.items)||!state.items.length)throw Error(&#x27;请添加商品&#x27;);
+ for(const item of state.items){
+  if(!item.id||seen.has(item.id))throw Error(&#x27;商品编号重复&#x27;);seen.add(item.id);
+  if(!String(item.name||&#x27;&#x27;).trim())throw Error(&#x27;请填写商品名称&#x27;);
+  const qty=number(item.qty,&#x27;数量&#x27;,1);if(!Number.isInteger(qty))throw Error(&#x27;数量需为整数&#x27;);
+  if(qty+units.length&gt;20)throw Error(&#x27;首版每笔评估最多20件商品，请拆分评估范围&#x27;);
+  for(let i=0;i&lt;qty;i++)units.push({key:item.id+&#x27;:&#x27;+i,item,index:i});
+  if(units.length&gt;20)throw Error(&#x27;首版每笔评估最多20件商品，请拆分评估范围&#x27;);
+ }
+ return units;
+}
+function packingGroups(state,mode){
+ const units=packingUnits(state),groups=new Map();
+ for(const u of units){const group=mode===&#x27;split&#x27;?u.key:mode===&#x27;merge&#x27;?&#x27;all&#x27;:String(state.assignments?.[u.key]||&#x27;1&#x27;);if(!/^\d+$/.test(group)&amp;&amp;mode===&#x27;custom&#x27;)throw Error(&#x27;分组编号无效&#x27;);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(u.key);}
+ return [...groups].map(([id,keys])=&gt;({id,keys,configKey:mode+&#x27;:&#x27;+id}));
+}
+function packingParcel(keys,units,config,fx,tariffs){
+ if(!config)throw Error(&#x27;请填写包装后的重量与尺寸&#x27;);
+ const members=keys.map(k=&gt;{const u=units.get(k);if(!u)throw Error(&#x27;包裹包含不存在的商品&#x27;);return u;});
+ const value=members.reduce((s,u)=&gt;s+number(u.item.price,&#x27;商品售价&#x27;,.01),0);
+ const goodsWeight=members.reduce((s,u)=&gt;s+number(u.item.weight,&#x27;商品及内包装重量&#x27;,.01),0),outer=number(config.outer,&#x27;外包装重量&#x27;);
+ const gross=config.gross===&#x27;&#x27;||config.gross===null||config.gross===undefined?goodsWeight+outer:number(config.gross,&#x27;包装实重&#x27;,.01);
+ if(gross+1e-8&lt;goodsWeight)throw Error(&#x27;包装实重小于商品及内包装重量合计，请复核&#x27;);
+ const dims=[&#x27;length&#x27;,&#x27;width&#x27;,&#x27;height&#x27;].map(k=&gt;number(config[k],&#x27;包装长宽高&#x27;,.01));
+ if(Math.max(...dims)&gt;200||gross&gt;35000)throw Error(&#x27;包装超出当前运价模型核验范围&#x27;);
+ const tariff=tariffs.find(t=&gt;value&gt;=t.priceMin-1e-8&amp;&amp;value&lt;=t.priceMax+1e-8&amp;&amp;gross&gt;=t.min&amp;&amp;gross&lt;=t.max);
+ if(!tariff)throw Error(&#x27;货值或实重无法匹配参考运价档位&#x27;);
+ const volume=dims.reduce((a,b)=&gt;a*b,1)/12,charge=tariff.volume?Math.max(gross,volume):gross;
+ if(charge&gt;35000)throw Error(&#x27;计费重量超出当前模型核验范围，需物流报价确认&#x27;);
+ const shipping=tariff.fixed+tariff.per*charge,electronicRub=Math.min(200,Math.max(15,value*fx*.02)),electronic=electronicRub/fx;
+ const material=number(config.material,&#x27;包材费&#x27;),handling=number(config.handling,&#x27;按包处理费&#x27;);
+ return {keys,value,goodsWeight,outer,gross,dims,volume,charge,tariff,shipping,electronic,electronicRub,material,handling,total:shipping+electronic+material+handling,measured:config.measured===true&amp;&amp;config.gross!==&#x27;&#x27;&amp;&amp;config.gross!=null};
+}
+function evaluatePacking(state,groups,tariffs){
+ try{
+  const unitList=packingUnits(state),units=new Map(unitList.map(u=&gt;[u.key,u])),fx=number(state.fx,&#x27;汇率&#x27;,.000001),all=groups.flatMap(g=&gt;g.keys);
+  if(all.length!==units.size||new Set(all).size!==all.length||all.some(k=&gt;!units.has(k)))throw Error(&#x27;每件商品必须且只能分配到一个包裹&#x27;);
+  let revenue=0,cost=0,commission=0,unitHandling=0;
+  for(const u of unitList){const item=u.item,p=number(item.price,&#x27;商品售价&#x27;,.01),r=p*fx,tier=r&lt;=1500?0:r&lt;=5000?1:2,rate=number(item.rates?.[tier],&#x27;当前价格档佣金&#x27;);if(rate&gt;=100)throw Error(&#x27;佣金比例需小于100%&#x27;);revenue+=p;cost+=number(item.cost,&#x27;单件采购成本&#x27;);unitHandling+=number(item.unitHandling,&#x27;按件处理费&#x27;);commission+=p*rate/100;}
+  const parcels=[],errors=[];
+  for(const g of groups){try{parcels.push({...packingParcel(g.keys,units,state.boxes?.[g.configKey],fx,tariffs),id:g.id});}catch(e){errors.push(&#x27;包裹 &#x27;+g.id+&#x27;：&#x27;+e.message);}}
+  if(errors.length)return {ok:false,errors};
+  const total=k=&gt;parcels.reduce((s,p)=&gt;s+p[k],0),shipping=total(&#x27;shipping&#x27;),electronic=total(&#x27;electronic&#x27;),material=total(&#x27;material&#x27;),handling=total(&#x27;handling&#x27;);
+  const rate=k=&gt;{const n=number(state[k],k);if(n&gt;=100)throw Error(&#x27;费用比例需小于100%&#x27;);return n/100;};
+  const domestic=number(state.domestic,&#x27;本次采购寄广州运费&#x27;),orderFee=number(state.orderFee,&#x27;其他订单费用&#x27;),ads=revenue*rate(&#x27;adsRate&#x27;),after=revenue*rate(&#x27;returnRate&#x27;),bank=revenue*rate(&#x27;bankRate&#x27;),organization=revenue*rate(&#x27;organizationRate&#x27;);
+  const t=number(state.taxRate,&#x27;税率&#x27;);if(t&gt;=100)throw Error(&#x27;税率需小于100%&#x27;);
+  if(![&#x27;none&#x27;,&#x27;included&#x27;,&#x27;extra&#x27;,&#x27;manual&#x27;].includes(state.taxMode))throw Error(&#x27;请选择税务情景&#x27;);
+  const tax=state.taxMode===&#x27;included&#x27;?revenue*t/(100+t):state.taxMode===&#x27;manual&#x27;?number(state.manualTax,&#x27;整单实际税费&#x27;):0;
+  const buyerTax=state.taxMode===&#x27;extra&#x27;?revenue*t/100:0;
+  const platform=revenue-commission-shipping-electronic-bank-organization-tax,withdraw=Math.max(0,platform)*rate(&#x27;withdrawRate&#x27;);
+  const riskAdjustment=number(state.planRisk?.[state.currentMode]??0,&#x27;额外风险预留&#x27;);
+  const profit=platform-withdraw-cost-unitHandling-domestic-orderFee-ads-after-material-handling-riskAdjustment;
+  const warnings=[&#x27;参考运价：2026-08-24版；实际OGL佣金与拆合权限需核实&#x27;];
+  if(parcels.some(p=&gt;!p.measured))warnings.push(&#x27;存在未实测的包裹&#x27;);
+  if(!state.allowed?.[state.currentMode])warnings.push(&#x27;尚未确认该方案可在OGL后台执行&#x27;);
+  warnings.push(state.taxMode===&#x27;none&#x27;?&#x27;未纳入新增税费&#x27;:state.taxMode===&#x27;manual&#x27;?&#x27;税费采用整单人工输入，不因拆包减少&#x27;:&#x27;税务情景假设，平台计佣及税务基数另行核实&#x27;);
+  return {ok:true,version:PACKING_VERSION,revenue,buyerTotal:revenue+buyerTax,tax,buyerTax,cost,commission,unitHandling,domestic,orderFee,ads,after,bank,organization,withdraw,shipping,electronic,material,handling,riskAdjustment,profit,margin:profit/revenue,parcels,warnings,operable:parcels.every(p=&gt;p.measured)&amp;&amp;state.allowed?.[state.currentMode]===true};
+ }catch(e){return {ok:false,errors:[e.message]};}
+}
+function packingDemo(){
+ return {version:1,title:&#x27;演示订单：同款2件（请替换为真实数据）&#x27;,fx:12,domestic:0,orderFee:0,adsRate:0,returnRate:0,bankRate:0,withdrawRate:0,organizationRate:0,taxMode:&#x27;none&#x27;,taxRate:22,manualTax:0,items:[{id:&#x27;demo&#x27;,name:&#x27;示例商品&#x27;,qty:2,price:60,cost:20,weight:280,unitHandling:0,rates:[12,14,18]}],assignments:{&#x27;demo:0&#x27;:&#x27;1&#x27;,&#x27;demo:1&#x27;:&#x27;1&#x27;},boxes:{&#x27;split:demo:0&#x27;:{outer:20,gross:300,length:10,width:8,height:5,material:0,handling:0,measured:false},&#x27;split:demo:1&#x27;:{outer:20,gross:300,length:10,width:8,height:5,material:0,handling:0,measured:false},&#x27;merge:all&#x27;:{outer:40,gross:600,length:20,width:10,height:8,material:0,handling:0,measured:false},&#x27;custom:1&#x27;:{outer:40,gross:600,length:20,width:10,height:8,material:0,handling:0,measured:false}},allowed:{},planRisk:{}};
+}
+
+let packingState=packingDemo(),packingEdited=false,packingReceipt=0;
+const packingModes=[[&#x27;split&#x27;,&#x27;全部分开&#x27;],[&#x27;merge&#x27;,&#x27;全部合包&#x27;],[&#x27;custom&#x27;,&#x27;手动分组&#x27;]];
+const packMoney=n=&gt;&#x27;¥&#x27;+Number(n).toFixed(2),packEscape=escaped;
+const packFields=[[&#x27;fx&#x27;,&#x27;汇率 RUB/CNY&#x27;],[&#x27;domestic&#x27;,&#x27;本次采购寄广州运费 ¥（整单一次）&#x27;],[&#x27;orderFee&#x27;,&#x27;其他整单费用 ¥&#x27;],[&#x27;adsRate&#x27;,&#x27;广告预留 %&#x27;],[&#x27;returnRate&#x27;,&#x27;售后预留 %&#x27;],[&#x27;bankRate&#x27;,&#x27;收单费 %（按卖家总售价）&#x27;],[&#x27;withdrawRate&#x27;,&#x27;提现费 %（按平台扣费后余额）&#x27;],[&#x27;organizationRate&#x27;,&#x27;运输组织服务费 %（按适用状态填写）&#x27;],[&#x27;taxRate&#x27;,&#x27;情景税率 %&#x27;],[&#x27;manualTax&#x27;,&#x27;人工录入整单税费 ¥&#x27;]];
+function packInput(attrs,v,type=&#x27;number&#x27;){return `&lt;input ${attrs} type=&quot;${type}&quot; value=&quot;${packEscape(String(v??&#x27;&#x27;))}&quot; ${type===&#x27;number&#x27;?&#x27;min=&quot;0&quot; step=&quot;0.01&quot;&#x27;:&#x27;&#x27;}&gt;`;}
+function ensurePackingBoxes(){
+ let units;try{units=packingUnits(packingState);}catch{return;}
+ const by=new Map(units.map(u=&gt;[u.key,u]));
+ packingState.planSignatures||={};
+ for(const [mode] of packingModes){const signature=JSON.stringify(packingGroups(packingState,mode).map(g=&gt;[g.id,g.keys.map(k=&gt;k+&#x27;@&#x27;+by.get(k).item.weight)]));if(packingState.planSignatures[mode]&amp;&amp;packingState.planSignatures[mode]!==signature)packingState.allowed[mode]=false;packingState.planSignatures[mode]=signature;}
+ for(const [mode] of packingModes)for(const g of packingGroups(packingState,mode)){
+  const signature=g.keys.map(k=&gt;k+&#x27;@&#x27;+by.get(k).item.weight).join(&#x27;|&#x27;);
+  let c=packingState.boxes[g.configKey];
+  if(!c)c=packingState.boxes[g.configKey]={outer:&#x27;&#x27;,gross:&#x27;&#x27;,length:&#x27;&#x27;,width:&#x27;&#x27;,height:&#x27;&#x27;,material:0,handling:0,measured:false};
+  if(c.signature&amp;&amp;c.signature!==signature){c.gross=&#x27;&#x27;;c.length=&#x27;&#x27;;c.width=&#x27;&#x27;;c.height=&#x27;&#x27;;c.measured=false;}
+  c.signature=signature;
+ }
+}
+function renderPacking(){
+ if(!packingState||packingState.version!==1)packingState=packingDemo();
+ ensurePackingBoxes();
+ $(&#x27;[data-pack-common=&quot;title&quot;]&#x27;).value=packingState.title||&#x27;&#x27;;
+ $(&#x27;[data-pack-items]&#x27;).innerHTML=packingState.items.map(item=&gt;`&lt;tr&gt;${[[&#x27;name&#x27;,&#x27;text&#x27;],[&#x27;qty&#x27;,&#x27;number&#x27;],[&#x27;price&#x27;,&#x27;number&#x27;],[&#x27;cost&#x27;,&#x27;number&#x27;],[&#x27;weight&#x27;,&#x27;number&#x27;],[&#x27;unitHandling&#x27;,&#x27;number&#x27;]].map(([k,type])=&gt;`&lt;td&gt;${packInput(`data-pack-item=&quot;${packEscape(item.id)}&quot; data-pack-key=&quot;${k}&quot; aria-label=&quot;${packEscape(item.name||&#x27;商品&#x27;)} ${k}&quot;`,item[k],type)}&lt;/td&gt;`).join(&#x27;&#x27;)}&lt;td&gt;&lt;div class=&quot;oq-pack-rates&quot;&gt;${[0,1,2].map(i=&gt;packInput(`data-pack-item=&quot;${packEscape(item.id)}&quot; data-pack-rate=&quot;${i}&quot; aria-label=&quot;第${i+1}档佣金百分比&quot;`,item.rates?.[i])).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;button type=&quot;button&quot; data-pack-remove=&quot;${packEscape(item.id)}&quot;&gt;删除&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+ $(&#x27;[data-pack-common-fields]&#x27;).innerHTML=packFields.map(([k,label])=&gt;`&lt;label&gt;&lt;span&gt;${label}&lt;/span&gt;${packInput(`data-pack-common=&quot;${k}&quot;`,packingState[k])}&lt;/label&gt;`).join(&#x27;&#x27;)+`&lt;label&gt;&lt;span&gt;税务情景（非正式税务确认）&lt;/span&gt;&lt;select data-pack-common=&quot;taxMode&quot;&gt;${[[&#x27;none&#x27;,&#x27;未纳入新增税&#x27;],[&#x27;included&#x27;,&#x27;假设卖家售价含税：税率÷(100＋税率)&#x27;],[&#x27;extra&#x27;,&#x27;假设向买家额外加税，卖家收入不变&#x27;],[&#x27;manual&#x27;,&#x27;人工录入整单税费&#x27;]].map(([v,t])=&gt;`&lt;option value=&quot;${v}&quot; ${packingState.taxMode===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${t}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`;
+ try{
+ const units=packingUnits(packingState);
+ $(&#x27;[data-pack-assignment]&#x27;).innerHTML=units.map(u=&gt;`&lt;label class=&quot;oq-pack-assignment-row&quot;&gt;&lt;span&gt;${packEscape(u.item.name)} · 第${u.index+1}件&lt;/span&gt;&lt;select data-pack-unit=&quot;${packEscape(u.key)}&quot;&gt;${units.map((_,i)=&gt;`&lt;option value=&quot;${i+1}&quot; ${String(packingState.assignments[u.key]||1)===String(i+1)?&#x27;selected&#x27;:&#x27;&#x27;}&gt;包裹 ${i+1}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`).join(&#x27;&#x27;);
+ const by=new Map(units.map(u=&gt;[u.key,u]));
+ $(&#x27;[data-pack-plans]&#x27;).innerHTML=packingModes.map(([mode,label])=&gt;`&lt;section class=&quot;oq-pack-plan&quot;&gt;&lt;h3&gt;${label}&lt;/h3&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-pack-allowed=&quot;${mode}&quot; ${packingState.allowed[mode]?&#x27;checked&#x27;:&#x27;&#x27;}&gt;已在OGL后台确认此方案可执行&lt;/label&gt;&lt;label&gt;&lt;span&gt;额外整单风险预留 ¥（不重复含上方售后预留）&lt;/span&gt;${packInput(`data-pack-risk=&quot;${mode}&quot;`,packingState.planRisk[mode]||0)}&lt;/label&gt;${packingGroups(packingState,mode).map((g,i)=&gt;{const c=packingState.boxes[g.configKey];return `&lt;div class=&quot;oq-pack-box&quot;&gt;&lt;strong&gt;包裹 ${i+1}&lt;/strong&gt;&lt;p&gt;${g.keys.map(k=&gt;{const u=by.get(k);return packEscape(u.item.name)+&#x27; 第&#x27;+(u.index+1)+&#x27;件&#x27;;}).join(&#x27;、&#x27;)}&lt;/p&gt;&lt;div class=&quot;oq-pack-fields&quot;&gt;${[[&#x27;outer&#x27;,&#x27;外包装 g&#x27;],[&#x27;gross&#x27;,&#x27;包装实重 g（选填）&#x27;],[&#x27;length&#x27;,&#x27;长 cm&#x27;],[&#x27;width&#x27;,&#x27;宽 cm&#x27;],[&#x27;height&#x27;,&#x27;高 cm&#x27;],[&#x27;material&#x27;,&#x27;包材费 ¥&#x27;],[&#x27;handling&#x27;,&#x27;按包处理 ¥&#x27;]].map(([k,t])=&gt;`&lt;label&gt;&lt;span&gt;${t}&lt;/span&gt;${packInput(`data-pack-box=&quot;${packEscape(g.configKey)}&quot; data-pack-box-key=&quot;${k}&quot;`,c[k])}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-pack-box=&quot;${packEscape(g.configKey)}&quot; data-pack-box-key=&quot;measured&quot; ${c.measured?&#x27;checked&#x27;:&#x27;&#x27;}&gt;尺寸与包装实重已实测&lt;/label&gt;&lt;/div&gt;`;}).join(&#x27;&#x27;)}&lt;/section&gt;`).join(&#x27;&#x27;);
+ }catch(error){$(&#x27;[data-pack-assignment]&#x27;).textContent=error.message;$(&#x27;[data-pack-plans]&#x27;).textContent=error.message;}
+ renderPackingResults();
+}
+function renderPackingResults(){
+ const results=packingModes.map(([mode,label])=&gt;{try{return {mode,label,...evaluatePacking({...packingState,currentMode:mode},packingGroups(packingState,mode),officialShipping)};}catch(e){return {mode,label,ok:false,errors:[e.message]};}}),baseline=results[0];
+ $(&#x27;[data-pack-results]&#x27;).innerHTML=results.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.label}&lt;/td&gt;${r.ok?`&lt;td&gt;${r.parcels.length}&lt;/td&gt;&lt;td&gt;${packMoney(r.shipping)}&lt;/td&gt;&lt;td&gt;${packMoney(r.electronic)}&lt;/td&gt;&lt;td&gt;${packMoney(r.material+r.handling)}&lt;/td&gt;&lt;td&gt;${packMoney(r.tax)}&lt;/td&gt;&lt;td class=&quot;oq-band-${r.profit&lt;0?&#x27;loss&#x27;:&#x27;good&#x27;}&quot;&gt;&lt;strong&gt;${packMoney(r.profit)}&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;${baseline.ok?packMoney(r.profit-baseline.profit):&#x27;—&#x27;}&lt;/td&gt;`:`&lt;td colspan=&quot;7&quot; class=&quot;oq-pack-error&quot;&gt;${packEscape(r.errors.join(&#x27;；&#x27;))}&lt;/td&gt;`}&lt;/tr&gt;`).join(&#x27;&#x27;);
+ const valid=results.filter(r=&gt;r.ok).sort((a,b)=&gt;b.profit-a.profit),operable=valid.filter(r=&gt;r.operable),top=valid[0],ready=operable[0];
+ $(&#x27;[data-pack-recommendation]&#x27;).textContent=top?`已填写方案中账面利润最高：${top.label}，${packMoney(top.profit)}${ready?`；包装实测且已确认可执行方案中最高：${ready.label}`:&#x27;。尚无同时满足包装实测与OGL可执行确认的方案。&#x27;}${valid.length&lt;3?&#x27;（有方案数据未填全，尚不能作完整比较）&#x27;:&#x27;&#x27;}`:&#x27;补全至少一个方案的商品、费用和包装数据后显示比较。&#x27;;
+ $(&#x27;[data-pack-details]&#x27;).innerHTML=results.filter(r=&gt;r.ok).map(r=&gt;`&lt;details class=&quot;oq-pack-detail&quot;&gt;&lt;summary&gt;${r.label} · 展开计费过程与整单收支&lt;/summary&gt;&lt;p&gt;${r.warnings.map(packEscape).join(&#x27;；&#x27;)}&lt;/p&gt;&lt;p&gt;总售价 ${packMoney(r.revenue)}；买家情景含税总价 ${packMoney(r.buyerTotal)}；卖家承担税费 ${packMoney(r.tax)}。税务归并口径未按包裹数改变。&lt;/p&gt;&lt;p&gt;${[[&#x27;采购&#x27;,r.cost],[&#x27;按件处理&#x27;,r.unitHandling],[&#x27;寄广州&#x27;,r.domestic],[&#x27;其他整单费用&#x27;,r.orderFee],[&#x27;佣金&#x27;,r.commission],[&#x27;广告&#x27;,r.ads],[&#x27;售后预留&#x27;,r.after],[&#x27;收单费&#x27;,r.bank],[&#x27;运输组织费&#x27;,r.organization],[&#x27;提现&#x27;,r.withdraw],[&#x27;额外风险&#x27;,r.riskAdjustment]].map(([k,v])=&gt;k+&#x27; &#x27;+packMoney(v)).join(&#x27; · &#x27;)}&lt;/p&gt;${r.parcels.map((p,i)=&gt;`&lt;p&gt;&lt;strong&gt;包裹${i+1} · ${packEscape(p.tariff.code)} · ${p.measured?&#x27;已实测&#x27;:&#x27;包装估算&#x27;}&lt;/strong&gt;&lt;br&gt;货值 ${packMoney(p.value)}；商品及内包装 ${p.goodsWeight.toFixed(1)}g，外包装 ${p.outer}g；包装实重 ${p.gross}g；尺寸 ${p.dims.join(&#x27; × &#x27;)}cm；${p.tariff.volume?&#x27;实重与体积重取大&#x27;:&#x27;实重计费&#x27;} ${p.charge.toFixed(1)}g。&lt;br&gt;运输：¥${p.tariff.fixed}＋¥${p.tariff.per}/g × ${p.charge.toFixed(1)}g＝${packMoney(p.shipping)}；电子服务费 ${p.electronicRub.toFixed(2)}₽ ÷ ${packingState.fx}＝${packMoney(p.electronic)}；包材 ${packMoney(p.material)}；按包处理 ${packMoney(p.handling)}。&lt;/p&gt;`).join(&#x27;&#x27;)}&lt;/details&gt;`).join(&#x27;&#x27;);
+}
+function markPackingEdited(){packingEdited=true;$(&#x27;[data-pack-save-status]&#x27;).textContent=&#x27;有未保存修改；分组或商品重量变化后请重新确认包装&#x27;;}
+root.addEventListener(&#x27;input&#x27;,e=&gt;{
+ const el=e.target;if(el.dataset.packCommon){packingState[el.dataset.packCommon]=[&#x27;title&#x27;,&#x27;taxMode&#x27;].includes(el.dataset.packCommon)?el.value:el.value===&#x27;&#x27;?&#x27;&#x27;:+el.value;}
+ else if(el.dataset.packItem){const item=packingState.items.find(x=&gt;x.id===el.dataset.packItem);if(!item)return;if(el.dataset.packRate!==undefined)item.rates[+el.dataset.packRate]=el.value===&#x27;&#x27;?&#x27;&#x27;:+el.value;else item[el.dataset.packKey]=el.dataset.packKey===&#x27;name&#x27;?el.value:el.value===&#x27;&#x27;?&#x27;&#x27;:+el.value;ensurePackingBoxes();}
+ else if(el.dataset.packBox){const c=packingState.boxes[el.dataset.packBox];if(!c)return;c[el.dataset.packBoxKey]=el.type===&#x27;checkbox&#x27;?el.checked:el.value===&#x27;&#x27;?&#x27;&#x27;:+el.value;}
+ else if(el.dataset.packAllowed)packingState.allowed[el.dataset.packAllowed]=el.checked;
+ else if(el.dataset.packRisk)packingState.planRisk[el.dataset.packRisk]=el.value===&#x27;&#x27;?&#x27;&#x27;:+el.value;
+ else return;markPackingEdited();renderPackingResults();
+});
+root.addEventListener(&#x27;change&#x27;,e=&gt;{const el=e.target;if(el.dataset.packUnit){packingState.assignments[el.dataset.packUnit]=el.value;markPackingEdited();renderPacking();}else if(el.dataset.packItem&amp;&amp;[&#x27;qty&#x27;,&#x27;name&#x27;,&#x27;weight&#x27;].includes(el.dataset.packKey))renderPacking();});
+root.addEventListener(&#x27;click&#x27;,e=&gt;{
+ const b=e.target.closest(&#x27;button&#x27;);if(!b)return;
+ if(b.hasAttribute(&#x27;data-pack-new&#x27;)){packingState={...packingDemo(),title:&#x27;新订单评估&#x27;,fx:+values.fx||12,items:[],boxes:{},assignments:{},allowed:{},planRisk:{}};markPackingEdited();renderPacking();}
+ else if(b.hasAttribute(&#x27;data-pack-demo&#x27;)){packingState=packingDemo();markPackingEdited();renderPacking();}
+ else if(b.hasAttribute(&#x27;data-pack-add&#x27;)||b.hasAttribute(&#x27;data-pack-import&#x27;)){
+  if(packingState.items.length&gt;=20){$(&#x27;[data-pack-save-status]&#x27;).textContent=&#x27;最多20个商品行&#x27;;return;}
+  const importing=b.hasAttribute(&#x27;data-pack-import&#x27;);if(importing&amp;&amp;!current){$(&#x27;[data-pack-save-status]&#x27;).textContent=&#x27;请先在单件定价中完成有效报价&#x27;;return;}
+  const id=newRecordId(),item={id,name:importing?values.name:&#x27;新商品&#x27;,qty:1,price:importing?+current.p.toFixed(2):&#x27;&#x27;,cost:importing?+values.purchase:&#x27;&#x27;,weight:importing?+values.weight:&#x27;&#x27;,unitHandling:importing?(+values.handling||0)+(+values.other||0):0,rates:importing?rates(values).map(x=&gt;x*100):[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;]};
+  packingState.items.push(item);markPackingEdited();renderPacking();if(importing)$(&#x27;[data-pack-save-status]&#x27;).textContent=&#x27;已加入当前商品；导入重量含原单件外包装，请改为商品＋内包装重量。寄广州费用请在整单设置核对，未重复计入。&#x27;;
+ }
+ else if(b.dataset.packRemove){packingState.items=packingState.items.filter(x=&gt;x.id!==b.dataset.packRemove);markPackingEdited();renderPacking();}
+ else if(b.hasAttribute(&#x27;data-pack-save&#x27;)){
+  const clean=JSON.parse(JSON.stringify(packingState));try{const allowed=new Set(packingModes.flatMap(([m])=&gt;packingGroups(clean,m).map(g=&gt;g.configKey)));clean.boxes=Object.fromEntries(Object.entries(clean.boxes).filter(([k])=&gt;allowed.has(k)));}catch{}
+  const id=++packingReceipt;$(&#x27;[data-pack-save-status]&#x27;).textContent=&#x27;正在保存本机草稿…&#x27;;parent.postMessage({type:&#x27;ozon-packing-save&#x27;,id,state:clean},&#x27;*&#x27;);
+ }
+});
+window.addEventListener(&#x27;message&#x27;,e=&gt;{
+ if(e.source!==parent)return;
+ if(e.data?.type===&#x27;ozon-packing-loaded&#x27;&amp;&amp;!packingEdited&amp;&amp;e.data.state?.version===1&amp;&amp;Array.isArray(e.data.state.items)){
+  packingState={...packingDemo(),...e.data.state};packingState.assignments||={};packingState.boxes||={};packingState.allowed||={};packingState.planRisk||={};if(page===&#x27;packing&#x27;)renderPacking();
+ }
+ if(e.data?.type===&#x27;ozon-packing-saved&#x27;&amp;&amp;e.data.id===packingReceipt){$(&#x27;[data-pack-save-status]&#x27;).textContent=e.data.ok?&#x27;已保存本机草稿；下次在同一浏览器、同一网址打开可继续。未同步飞书。&#x27;:String(e.data.error||&#x27;尚未保存，本机存储不可用&#x27;);}
+});
+parent.postMessage({type:&#x27;ozon-packing-load&#x27;},&#x27;*&#x27;);
 
 root.addEventListener(&#x27;focusin&#x27;,e=&gt;{if(e.target.dataset.key)baseline=current?{...current,weight:+values.weight}:null;});
 root.addEventListener(&#x27;input&#x27;,e=&gt;{
@@ -3091,7 +3246,8 @@ if(globalThis.Tweak){const design={hints:true};const tweak=new Tweak({container:
 }
 &lt;/style&gt;&lt;script&gt;
 (()=&gt;{const wide=matchMedia(&quot;(min-width:1280px)&quot;);const fees=document.querySelector(&quot;#ozon-quote-demo .oq-breakdown&quot;);const update=()=&gt;{if(fees)fees.open=wide.matches;};update();wide.addEventListener(&quot;change&quot;,update);})();
-&lt;/script&gt;&lt;/body&gt;
+&lt;/script&gt;&lt;style&gt;#ozon-quote-demo .oq-packing{padding:18px 20px}#ozon-quote-demo .oq-packing p{font-size:12px;line-height:1.7;color:var(--oq-muted);margin:8px 0}#ozon-quote-demo .oq-packing h3{margin:18px 0 8px}#ozon-quote-demo .oq-pack-warning{padding:10px;background:var(--oq-accent);border-radius:8px}#ozon-quote-demo .oq-packing button{padding:7px 10px;border:1px solid var(--oq-line);border-radius:6px;background:var(--oq-surface);color:var(--oq-blue);cursor:pointer}#ozon-quote-demo .oq-pack-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#ozon-quote-demo .oq-pack-scroll{overflow:auto}#ozon-quote-demo .oq-packing table{width:100%;border-collapse:collapse;font-size:12px}#ozon-quote-demo .oq-packing th,#ozon-quote-demo .oq-packing td{text-align:left;border-bottom:1px solid var(--oq-line);padding:8px 6px;vertical-align:top}#ozon-quote-demo .oq-packing input,#ozon-quote-demo .oq-packing select{width:100%;min-width:0;padding:7px;border:1px solid var(--oq-line);border-radius:6px;background:var(--oq-surface);color:var(--oq-text);font:inherit}#ozon-quote-demo .oq-pack-items{min-width:1050px}#ozon-quote-demo .oq-pack-items td:first-child{min-width:160px}#ozon-quote-demo .oq-pack-items input[type=number]{min-width:75px}#ozon-quote-demo .oq-pack-rates{display:flex;gap:4px;min-width:240px}#ozon-quote-demo .oq-pack-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}#ozon-quote-demo .oq-pack-settings{padding:12px;border:1px solid var(--oq-line);border-radius:8px;margin:12px 0;background:var(--oq-surface)}#ozon-quote-demo .oq-pack-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#ozon-quote-demo .oq-pack-plan{background:var(--oq-surface);border:1px solid var(--oq-line);border-radius:10px;padding:12px;min-width:0}#ozon-quote-demo .oq-pack-box{border-top:1px solid var(--oq-line);padding-top:10px;margin-top:10px}#ozon-quote-demo .oq-pack-box .oq-pack-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#ozon-quote-demo .oq-packing label{font-size:12px}#ozon-quote-demo .oq-packing label&gt;span{display:block;color:var(--oq-muted);margin-bottom:4px}#ozon-quote-demo .oq-packing input[type=checkbox]{width:auto;margin-right:6px}#ozon-quote-demo .oq-pack-results{min-width:850px}#ozon-quote-demo .oq-pack-error{color:var(--oq-red)!important}#ozon-quote-demo [data-pack-recommendation]{font-size:16px!important;color:var(--oq-blue)!important;font-weight:600}#ozon-quote-demo .oq-pack-assignment-row{display:flex;align-items:center;gap:10px;margin:6px 0}#ozon-quote-demo .oq-pack-assignment-row select{width:110px}#ozon-quote-demo .oq-pack-detail{margin-top:10px;border:1px solid var(--oq-line);border-radius:8px;padding:12px;background:var(--oq-surface)}@media(max-width:1100px){#ozon-quote-demo .oq-pack-plans{grid-template-columns:1fr}#ozon-quote-demo .oq-pack-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){#ozon-quote-demo .oq-packing{padding:12px}#ozon-quote-demo .oq-pack-fields{grid-template-columns:1fr 1fr}}
+&lt;/style&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe>
 
@@ -3373,7 +3529,21 @@ if(globalThis.Tweak){const design={hints:true};const tweak=new Tweak({container:
   delete frame.dataset.srcdoc;
 })();
 </script>
-<script>
+<script>(()=>{
+ const frame=document.getElementById('codex-visualization'),key='ozon-packing:v1:'+location.pathname;
+ const valid=s=>s&&s.version===1&&Array.isArray(s.items)&&s.items.length<=20;
+ window.addEventListener('message',e=>{
+  if(e.source!==frame?.contentWindow)return;
+  const reply=data=>frame.contentWindow.postMessage(data,'*');
+  if(e.data?.type==='ozon-packing-load'){
+   try{const raw=localStorage.getItem(key);if(!raw||raw.length>65536)return;const state=JSON.parse(raw);if(valid(state))reply({type:'ozon-packing-loaded',state});}catch{}
+  }
+  if(e.data?.type==='ozon-packing-save'){
+   try{if(!valid(e.data.state))throw Error('评估草稿格式不正确');const raw=JSON.stringify(e.data.state);if(new TextEncoder().encode(raw).length>65536)throw Error('草稿过大，请减少商品或重建评估');localStorage.setItem(key,raw);reply({type:'ozon-packing-saved',id:e.data.id,ok:true});}catch(error){reply({type:'ozon-packing-saved',id:e.data.id,ok:false,error:error.message});}
+  }
+ });
+})();
+</script><script>
 (()=>{
 // Financial rules shared by the standalone calculator and Feishu plugin.
 const MODEL_VERSION='ozon-pricing-2026-12-02-cny';
