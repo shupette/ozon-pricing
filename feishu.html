@@ -2475,10 +2475,11 @@ function evaluatePacking(state,groups,tariffs){
   let revenue=0,cost=0,commission=0,unitHandling=0;
   for(const u of unitList){const item=u.item,p=number(item.price,&#x27;商品售价&#x27;,.01),r=p*fx,tier=r&lt;=1500?0:r&lt;=5000?1:2,rate=number(item.rates?.[tier],&#x27;当前价格档佣金&#x27;);if(rate&gt;=100)throw Error(&#x27;佣金比例需小于100%&#x27;);revenue+=p;cost+=number(item.cost,&#x27;单件采购成本&#x27;);unitHandling+=number(item.unitHandling,&#x27;按件处理费&#x27;);commission+=p*rate/100;}
   const parcels=[],errors=[];
-  for(const g of groups){try{parcels.push({...packingParcel(g.keys,units,state.boxes?.[g.configKey],fx,tariffs),id:g.id});}catch(e){errors.push(&#x27;包裹 &#x27;+g.id+&#x27;：&#x27;+e.message);}}
+  for(const [index,g] of groups.entries()){try{parcels.push({...packingParcel(g.keys,units,state.boxes?.[g.configKey],fx,tariffs),id:g.id});}catch(e){errors.push(&#x27;包裹 &#x27;+(index+1)+&#x27;：&#x27;+e.message);}}
   if(errors.length)return {ok:false,errors};
   const total=k=&gt;parcels.reduce((s,p)=&gt;s+p[k],0),shipping=total(&#x27;shipping&#x27;),electronic=total(&#x27;electronic&#x27;),material=total(&#x27;material&#x27;),handling=total(&#x27;handling&#x27;);
-  const rate=k=&gt;{const n=number(state[k],k);if(n&gt;=100)throw Error(&#x27;费用比例需小于100%&#x27;);return n/100;};
+  const rateLabels={adsRate:&#x27;广告预留比例&#x27;,returnRate:&#x27;售后预留比例&#x27;,bankRate:&#x27;收单费率&#x27;,organizationRate:&#x27;运输组织服务费率&#x27;,withdrawRate:&#x27;提现费率&#x27;};
+  const rate=k=&gt;{const n=number(state[k],rateLabels[k]);if(n&gt;=100)throw Error(&#x27;费用比例需小于100%&#x27;);return n/100;};
   const domestic=number(state.domestic,&#x27;本次采购寄广州运费&#x27;),orderFee=number(state.orderFee,&#x27;其他订单费用&#x27;),ads=revenue*rate(&#x27;adsRate&#x27;),after=revenue*rate(&#x27;returnRate&#x27;),bank=revenue*rate(&#x27;bankRate&#x27;),organization=revenue*rate(&#x27;organizationRate&#x27;);
   const t=number(state.taxRate,&#x27;税率&#x27;);if(t&gt;=100)throw Error(&#x27;税率需小于100%&#x27;);
   if(![&#x27;none&#x27;,&#x27;included&#x27;,&#x27;extra&#x27;,&#x27;manual&#x27;].includes(state.taxMode))throw Error(&#x27;请选择税务情景&#x27;);
