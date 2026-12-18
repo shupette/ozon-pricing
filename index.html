@@ -2008,6 +2008,11 @@ html&gt;body{padding:0}&lt;/style&gt;
  &lt;p data-recon-validation role=&quot;status&quot;&gt;&lt;/p&gt;&lt;dl class=&quot;oq-shipping-rules&quot; data-recon-result&gt;&lt;/dl&gt;
  &lt;button type=&quot;button&quot; data-recon-save disabled&gt;保存对账记录&lt;/button&gt;&lt;p data-recon-save-status role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;/details&gt;
+&lt;div class=&quot;oq-v3-card&quot; data-import-vat-settings&gt;
+ &lt;label style=&quot;display:flex;align-items:center;gap:8px;font-weight:600&quot;&gt;&lt;input data-v3-key=&quot;importVatMode&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; aria-describedby=&quot;oq-import-vat-hint&quot;&gt; 2027/01/01 进口增值税 22% 试算&lt;/label&gt;
+ &lt;p id=&quot;oq-import-vat-hint&quot;&gt;默认关闭，沿用现行测算。开启后暂按卖家活动后售价为含税成交额估算，按 22/122 拆税，不改变佣金或物流计费基数。平台补贴、促销与实际代扣以结算单为准。&lt;/p&gt;
+ &lt;p data-import-vat-result role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
 &lt;p class=&quot;oq-status-line&quot; data-validation role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
       &lt;/section&gt;
       &lt;section class=&quot;oq-result-col&quot; aria-label=&quot;售价与利润结果&quot;&gt;
@@ -2094,13 +2099,16 @@ function categoryPath(c){return [c.top,c.middle,c.leaf].join(&#x27; → &#x27;)+
 function useCategory(v,id){const c=categoryById.get(String(id));v.categoryId=c?.id||&#x27;&#x27;;v.category=v.categoryId;v.categoryName=c?categoryPath(c):&#x27;&#x27;;rateKeys.forEach((k,i)=&gt;v[k]=c?c.rates[i]:&#x27;&#x27;);return c;}
 function searchCategories(query){const q=query.trim().toLocaleLowerCase();if(!q)return [];const words=q.split(/\s+/);return categoryRows.filter(c=&gt;words.every(w=&gt;`${categoryPath(c)} ${c.group} ${c.brand}`.toLocaleLowerCase().includes(w))).sort((a,b)=&gt;(a.leaf.toLocaleLowerCase()===q?-1:0)-(b.leaf.toLocaleLowerCase()===q?-1:0)||a.leaf.localeCompare(b.leaf,&#x27;zh-CN&#x27;));}
 // Financial rules shared by the standalone calculator and Feishu plugin.
-const MODEL_VERSION=&#x27;ozon-pricing-2026-12-02-cny&#x27;;
+const MODEL_VERSION=&#x27;ozon-pricing-2026-12-18-vat22&#x27;;
 const RATE_VERSIONS={checked:&#x27;2026-11-11&#x27;,categoryTreeChecked:&#x27;2026-12-03&#x27;,commissionFileRechecked:&#x27;2026-12-03&#x27;,commission:&#x27;2025-12-01&#x27;,ogl:&#x27;2026-08-24&#x27;,oglDocumentUpdated:&#x27;2026-11-09&#x27;,organizationEffective:&#x27;2026-09-01&#x27;};
-const V3_DEFAULTS={commissionMode:&#x27;reference&#x27;,actualCategory:&#x27;&#x27;,actualType:&#x27;&#x27;,actualBrand:&#x27;&#x27;,actualCategoryId:&#x27;&#x27;,actualTypeId:&#x27;&#x27;,actualTaxonomyChecked:&#x27;&#x27;,commissionEvidence:&#x27;&#x27;,commissionChecked:&#x27;&#x27;,confirmedCategoryRow:&#x27;&#x27;,actualCommission1:&#x27;&#x27;,actualCommission2:&#x27;&#x27;,actualCommission3:&#x27;&#x27;,manualBasis:&#x27;seller&#x27;,pointDiscount:0,pointCompensation:0,bankBase:&#x27;seller&#x27;,withdrawBase:&#x27;platform&#x27;,feeConfirmed:&#x27;no&#x27;,feeEvidence:&#x27;&#x27;,feeChecked:&#x27;&#x27;,orderDate:&#x27;2026-11-11&#x27;,orderStatus:&#x27;delivered&#x27;,reviewPlan:&#x27;off&#x27;,highestPrice:0,extraServiceRate:0,extraServiceFixed:0,extraServiceNote:&#x27;&#x27;,afterMode:&#x27;reserve&#x27;,cancelProbability:0,cancelRecovery:&#x27;&#x27;,returnProbability:0,returnRecovery:&#x27;&#x27;,whdProbability:0,whdRecovery:&#x27;&#x27;,destroyProbability:0,destroyRecovery:&#x27;&#x27;};
+const IMPORT_VAT_RATE=22;
+function estimateImportVat(gross,mode){return mode===&#x27;included22&#x27;?gross*IMPORT_VAT_RATE/(100+IMPORT_VAT_RATE):0;}
+const V3_DEFAULTS={importVatMode:&#x27;off&#x27;,commissionMode:&#x27;reference&#x27;,actualCategory:&#x27;&#x27;,actualType:&#x27;&#x27;,actualBrand:&#x27;&#x27;,actualCategoryId:&#x27;&#x27;,actualTypeId:&#x27;&#x27;,actualTaxonomyChecked:&#x27;&#x27;,commissionEvidence:&#x27;&#x27;,commissionChecked:&#x27;&#x27;,confirmedCategoryRow:&#x27;&#x27;,actualCommission1:&#x27;&#x27;,actualCommission2:&#x27;&#x27;,actualCommission3:&#x27;&#x27;,manualBasis:&#x27;seller&#x27;,pointDiscount:0,pointCompensation:0,bankBase:&#x27;seller&#x27;,withdrawBase:&#x27;platform&#x27;,feeConfirmed:&#x27;no&#x27;,feeEvidence:&#x27;&#x27;,feeChecked:&#x27;&#x27;,orderDate:&#x27;2026-11-11&#x27;,orderStatus:&#x27;delivered&#x27;,reviewPlan:&#x27;off&#x27;,highestPrice:0,extraServiceRate:0,extraServiceFixed:0,extraServiceNote:&#x27;&#x27;,afterMode:&#x27;reserve&#x27;,cancelProbability:0,cancelRecovery:&#x27;&#x27;,returnProbability:0,returnRecovery:&#x27;&#x27;,whdProbability:0,whdRecovery:&#x27;&#x27;,destroyProbability:0,destroyRecovery:&#x27;&#x27;};
 const nonnegative=x=&gt;x!==&#x27;&#x27;&amp;&amp;x!==null&amp;&amp;Number.isFinite(+x)&amp;&amp;+x&gt;=0;
 function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&amp;&amp;!Number.isNaN(Date.parse(s))&amp;&amp;new Date(s+&#x27;T00:00:00Z&#x27;).toISOString().slice(0,10)===s;}
 function rates(v){return [1,2,3].map(n=&gt;+(v.commissionMode===&#x27;confirmed&#x27;?v[&#x27;actualCommission&#x27;+n]:v[&#x27;commission&#x27;+n])/100);}
 function validateV3(v){
+ if(![&#x27;off&#x27;,&#x27;included22&#x27;].includes(v.importVatMode??&#x27;off&#x27;))return &#x27;进口增值税试算设置无效。&#x27;;
  if(![&#x27;reference&#x27;,&#x27;confirmed&#x27;].includes(v.commissionMode)||![&#x27;seller&#x27;,&#x27;cash&#x27;].includes(v.manualBasis)||![&#x27;reserve&#x27;,&#x27;scenarios&#x27;].includes(v.afterMode)||![&#x27;delivered&#x27;,&#x27;whd&#x27;,&#x27;notDelivered&#x27;].includes(v.orderStatus)||![&#x27;off&#x27;,&#x27;trial&#x27;,&#x27;first&#x27;,&#x27;later&#x27;,&#x27;proFirst&#x27;,&#x27;proLater&#x27;].includes(v.reviewPlan))return &#x27;请选择有效的计佣、价格、售后及服务状态。&#x27;;
  if(![&#x27;seller&#x27;,&#x27;cash&#x27;,&#x27;revenue&#x27;].includes(v.bankBase)||![&#x27;platform&#x27;,&#x27;seller&#x27;,&#x27;cash&#x27;,&#x27;revenue&#x27;].includes(v.withdrawBase))return &#x27;请选择有效的银行及提现计费基数。&#x27;;
  if(validDate(v.orderDate)&amp;&amp;v.orderDate&lt;&#x27;2026-08-24&#x27;)return &#x27;本模型仅接入2026-08-24起的运价，历史订单请使用对应归档版本。&#x27;;
@@ -2130,6 +2138,7 @@ function validateV3(v){
 }
 function verification(v){
  const missing=[];
+ if(v.importVatMode===&#x27;included22&#x27;)missing.push(&#x27;进口增值税为试算，实际税基与代扣待核实&#x27;);
  if(v.commissionMode!==&#x27;confirmed&#x27;)missing.push(&#x27;OGL销售佣金待店铺核实&#x27;);
  if(v.feeConfirmed!==&#x27;yes&#x27;)missing.push(&#x27;银行及提现费率为未核实假设&#x27;);
  return {status:missing.length?&#x27;参考试算&#x27;:&#x27;费率已按输入依据核验&#x27;,missing,commissionEvidence:v.commissionEvidence,commissionChecked:v.commissionChecked,feeEvidence:v.feeEvidence,feeChecked:v.feeChecked,categorySourceRow:String(v.categoryId),actualCategory:v.actualCategory,actualType:v.actualType,actualBrand:v.actualBrand};
@@ -2149,7 +2158,9 @@ function calculateV3(r,v,shipping){
  const reviewRate={off:0,trial:0,first:.008,later:.013,proFirst:.004,proLater:.0065}[v.reviewPlan];
  const reviewFee=v.orderStatus===&#x27;delivered&#x27;?serviceBase*reviewRate:0;
  const extraServices=serviceBase*(+v.extraServiceRate)/100+(+v.extraServiceFixed),services=reviewFee+extraServices;
- const platform=revenue-logistics-commission-electronic-organization-bank-services;
+ const importVatMode=v.importVatMode??&#x27;off&#x27;,importVatBase=importVatMode===&#x27;included22&#x27;?p:0;
+ const importVat=estimateImportVat(importVatBase,importVatMode);
+ const platform=revenue-logistics-commission-electronic-organization-bank-services-importVat;
  const withdraw=(v.withdrawBase===&#x27;platform&#x27;?Math.max(0,platform):paymentBases[v.withdrawBase])*(+v.withdraw)/100;
  const cost=[&#x27;purchase&#x27;,&#x27;domestic&#x27;,&#x27;handling&#x27;,&#x27;other&#x27;].reduce((s,k)=&gt;s+(+v[k]||0),0);
  const ads=revenue*(+v.ads)/100,funding=cost*(+v.days)/365*(+v.annual)/100;
@@ -2164,7 +2175,7 @@ function calculateV3(r,v,shipping){
   }
   profit=(1-q)*beforeRisk+alternative;after=beforeRisk-profit;
  }else{after=revenue*(+v.returns)/100;profit=beforeRisk-after;}
- return {r,p,cashRub,compensationRub,revenue,logistics,rate,commission,electronic,organization,bank,withdraw,cost,ads,after,funding,profit,margin:profit/revenue,group:tariff.group,charge,volumetric:charge&gt;+v.weight,reviewFee,extraServices,services,beforeRisk,scenarios,verification:verification(v),modelVersion:MODEL_VERSION,rateVersions:{...RATE_VERSIONS},orderDate:v.orderDate,orderStatus:v.orderStatus};
+ return {r,p,cashRub,compensationRub,revenue,importVatMode,importVatRate:importVatMode===&#x27;included22&#x27;?IMPORT_VAT_RATE:0,importVatBase,importVat,logistics,rate,commission,electronic,organization,bank,withdraw,cost,ads,after,funding,profit,margin:profit/revenue,group:tariff.group,charge,volumetric:charge&gt;+v.weight,reviewFee,extraServices,services,beforeRisk,scenarios,verification:verification(v),modelVersion:MODEL_VERSION,rateVersions:{...RATE_VERSIONS},orderDate:v.orderDate,orderStatus:v.orderStatus};
 }
 function solveV3(v,shipping,tariffs,goal=0,minProfit=0,priceStepRub=1){
  if(validateV3(v))return null;
@@ -2308,8 +2319,10 @@ function render(){
 }
 const v3Fields=[&#x27;cancel&#x27;,&#x27;return&#x27;,&#x27;whd&#x27;,&#x27;destroy&#x27;];
 $(&#x27;[data-v3-scenarios]&#x27;).innerHTML=v3Fields.map((k,i)=&gt;`&lt;label class=&quot;oq-field&quot;&gt;&lt;span&gt;${[&#x27;集运仓取消退回&#x27;,&#x27;俄罗斯端拒收或退货&#x27;,&#x27;WHD转售&#x27;,&#x27;销毁&#x27;][i]}概率 / %&lt;/span&gt;&lt;input data-v3-key=&quot;${k}Probability&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;99.99&quot; step=&quot;0.1&quot;&gt;&lt;/label&gt;&lt;label class=&quot;oq-field&quot;&gt;&lt;span&gt;该场景每件净回收额 / ¥&lt;/span&gt;&lt;input data-v3-key=&quot;${k}Recovery&quot; type=&quot;number&quot; step=&quot;0.01&quot; placeholder=&quot;启用时必填，可为负数&quot;&gt;&lt;/label&gt;`).join(&#x27;&#x27;);
-function syncV3(){syncReconciliation();for(const el of $$(&#x27;[data-v3-key]&#x27;))el.value=values[el.dataset.v3Key]??&#x27;&#x27;;}
+function syncV3(){syncReconciliation();for(const el of $$(&#x27;[data-v3-key]&#x27;)){const k=el.dataset.v3Key;if(k===&#x27;importVatMode&#x27;)el.checked=values[k]===&#x27;included22&#x27;;else el.value=values[k]??&#x27;&#x27;;}}
 function renderV3(c){renderLiveTaxonomy();
+ const withVat=values.importVatMode===&#x27;included22&#x27;;
+ $(&#x27;[data-import-vat-result]&#x27;).textContent=withVat?(c?`预计税费 ¥${money(c.importVat)} / 件 · 含税测算基数 ¥${money(c.importVatBase)}`:&#x27;已开启；完成报价后显示预计税费。&#x27;):&#x27;未开启：报价不含这项新增税费。&#x27;;
  renderReconciliation();
  for(const key of [&#x27;ads&#x27;,&#x27;returns&#x27;]){const hint=$(`[data-key=&quot;${key}&quot;]`).closest(&#x27;label&#x27;).querySelector(&#x27;small&#x27;);if(hint)hint.textContent=key===&#x27;ads&#x27;?&#x27;占卖家活动后售价的比例&#x27;:&#x27;按卖家售价预留；场景模式不叠加&#x27;;}
  const verify=verification(values);$(&#x27;[data-v3-status]&#x27;).textContent=verify.status+(verify.missing.length?&#x27;：&#x27;+verify.missing.join(&#x27;；&#x27;):&#x27;；利润仍为预算估计&#x27;);
@@ -2321,7 +2334,7 @@ function renderV3(c){renderLiveTaxonomy();
  $(&#x27;[data-current-commission]&#x27;).textContent=c?`${values.commissionMode===&#x27;confirmed&#x27;?&#x27;店铺已核实&#x27;:&#x27;rFBS参考&#x27;} ${Number((c.rate*100).toFixed(4))}% · 佣金 ¥${money(c.commission)}`:&#x27;选择类目并补全费用依据后显示佣金。&#x27;;
  const caption=$(&#x27;[data-v3-commission-caption]&#x27;);if(caption)caption.textContent=values.commissionMode===&#x27;confirmed&#x27;?&#x27;采用店铺核实的OGL佣金；更改类目后请重新核验&#x27;:&#x27;rFBS参考费率 · OGL适用性待店铺核对&#x27;;
  const ratesForDisplay=rates(values);rateKeys.forEach((key,i)=&gt;{$(`[data-rate=&quot;${i}&quot;]`).textContent=Number.isFinite(ratesForDisplay[i])?(ratesForDisplay[i]*100).toFixed(2)+&#x27;%&#x27;:&#x27;—&#x27;;});
- const rows=c?[[&#x27;卖家活动后售价折算（计佣基数）&#x27;,c.p],[&#x27;按卖家售价估算收入&#x27;,c.revenue],[&#x27;采购＋国内运费＋广州处理＋其他&#x27;,c.cost],[&#x27;OGL国际运输&#x27;,c.logistics],[`销售佣金（${(c.rate*100).toFixed(2)}%）`,c.commission],[&#x27;OGL电子服务费（2%，15–200₽）&#x27;,c.electronic],[&#x27;运输组织服务费（按日期及状态判定）&#x27;,c.organization],[&#x27;银行收单费（按所选基数）&#x27;,c.bank],[&#x27;提现费（按所选基数）&#x27;,c.withdraw],[&#x27;评价管理订阅&#x27;,c.reviewFee],[&#x27;其他已开通服务&#x27;,c.extraServices],[&#x27;广告预算&#x27;,c.ads],[values.afterMode===&#x27;scenarios&#x27;?&#x27;售后场景对利润的加权调整&#x27;:&#x27;售后预留&#x27;,c.after],[&#x27;垫资资金成本&#x27;,c.funding],[&#x27;预计单件利润&#x27;,c.profit]]:[];
+ const rows=c?[[&#x27;卖家活动后售价折算（计佣基数）&#x27;,c.p],[&#x27;按卖家售价估算收入&#x27;,c.revenue],...(withVat?[[&#x27;进口增值税试算（含税售价 × 22/122）&#x27;,c.importVat]]:[]),[&#x27;采购＋国内运费＋广州处理＋其他&#x27;,c.cost],[&#x27;OGL国际运输&#x27;,c.logistics],[`销售佣金（${(c.rate*100).toFixed(2)}%）`,c.commission],[&#x27;OGL电子服务费（2%，15–200₽）&#x27;,c.electronic],[&#x27;运输组织服务费（按日期及状态判定）&#x27;,c.organization],[&#x27;银行收单费（按所选基数）&#x27;,c.bank],[&#x27;提现费（按所选基数）&#x27;,c.withdraw],[&#x27;评价管理订阅&#x27;,c.reviewFee],[&#x27;其他已开通服务&#x27;,c.extraServices],[&#x27;广告预算&#x27;,c.ads],[values.afterMode===&#x27;scenarios&#x27;?&#x27;售后场景对利润的加权调整&#x27;:&#x27;售后预留&#x27;,c.after],[&#x27;垫资资金成本&#x27;,c.funding],[&#x27;预计单件利润&#x27;,c.profit]]:[];
  $(&#x27;[data-breakdown]&#x27;).innerHTML=rows.map(([label,amount])=&gt;`&lt;dt&gt;${label}&lt;/dt&gt;&lt;dd&gt;¥ ${money(amount)}&lt;/dd&gt;`).join(&#x27;&#x27;);
  $(&#x27;[data-result-label]&#x27;).textContent=mode===&#x27;target&#x27;?&#x27;建议卖家活动后售价&#x27;:&#x27;本次卖家活动后售价&#x27;;
  if(c)$(&#x27;[data-result-cny]&#x27;).textContent=`参考 ₽${money(c.r)} · 汇率 ${values.fx} RUB/CNY · 人民币定价口径`;
@@ -2331,7 +2344,7 @@ function renderV3(c){renderLiveTaxonomy();
 root.addEventListener(&#x27;input&#x27;,e=&gt;{
  if([&#x27;bank&#x27;,&#x27;withdraw&#x27;].includes(e.target.dataset.key)){values.feeConfirmed=&#x27;no&#x27;;syncV3();render();persist();return;}
  const key=e.target.dataset.v3Key;if(!key)return;
- values[key]=e.target.type===&#x27;number&#x27;?(e.target.value===&#x27;&#x27;?&#x27;&#x27;:+e.target.value):e.target.value;
+ values[key]=key===&#x27;importVatMode&#x27;?(e.target.checked?&#x27;included22&#x27;:&#x27;off&#x27;):e.target.type===&#x27;number&#x27;?(e.target.value===&#x27;&#x27;?&#x27;&#x27;:+e.target.value):e.target.value;
  if([&#x27;bankBase&#x27;,&#x27;withdrawBase&#x27;].includes(key)){values.feeConfirmed=&#x27;no&#x27;;syncV3();}
  if([&#x27;actualCategory&#x27;,&#x27;actualType&#x27;,&#x27;actualBrand&#x27;,&#x27;actualCommission1&#x27;,&#x27;actualCommission2&#x27;,&#x27;actualCommission3&#x27;,&#x27;commissionEvidence&#x27;,&#x27;commissionChecked&#x27;,&#x27;commissionMode&#x27;].includes(key))values.confirmedCategoryRow=&#x27;&#x27;;
  render();persist();
@@ -2432,9 +2445,9 @@ function solveSimplePacking(state,tariffs){
   let commission=0,feesKnown=true;const commissionLines=[];
   for(const u of units){const priceRub=u.price*fx,tier=priceRub&lt;=1500?0:priceRub&lt;=5000?1:2,override=u.rates?.[tier],raw=override===&#x27;&#x27;||override==null?state.rates?.[tier]:override;if(raw===&#x27;&#x27;||raw==null||!Number.isFinite(+raw)){feesKnown=false;commissionLines.push({name:u.name,price:u.price,priceRub,tier,rate:null,commission:null});continue;}const r=simpleNumber(raw,&#x27;佣金比例&#x27;);if(r&gt;=100)throw Error(&#x27;佣金比例需小于100%&#x27;);const fee=u.price*r/100;commission+=fee;commissionLines.push({name:u.name,price:u.price,priceRub,tier,rate:r,commission:fee});}
   const ads=revenue*ratio(&#x27;adsRate&#x27;,&#x27;广告比例&#x27;),after=revenue*ratio(&#x27;returnRate&#x27;,&#x27;售后比例&#x27;),bank=revenue*ratio(&#x27;bankRate&#x27;,&#x27;收单比例&#x27;),organization=revenue*ratio(&#x27;organizationRate&#x27;,&#x27;运输组织费率&#x27;),domestic=simpleNumber(state.domestic??0,&#x27;额外国内运费&#x27;),orderFee=simpleNumber(state.orderFee??0,&#x27;其他整单费用&#x27;);
-  const taxMode=state.taxMode||&#x27;none&#x27;;if(![&#x27;none&#x27;,&#x27;included&#x27;,&#x27;extra&#x27;,&#x27;manual&#x27;].includes(taxMode))throw Error(&#x27;税务情景无效&#x27;);
+  const taxMode=state.taxMode||&#x27;none&#x27;;if(![&#x27;none&#x27;,&#x27;included22&#x27;,&#x27;included&#x27;,&#x27;extra&#x27;,&#x27;manual&#x27;].includes(taxMode))throw Error(&#x27;税务情景无效&#x27;);
   const taxRate=[&#x27;included&#x27;,&#x27;extra&#x27;].includes(taxMode)?simpleNumber(state.taxRate,&#x27;情景税率&#x27;):0;
-  const tax=taxMode===&#x27;included&#x27;?revenue*taxRate/(100+taxRate):taxMode===&#x27;manual&#x27;?simpleNumber(state.manualTax,&#x27;整单税费&#x27;):0;
+  const tax=taxMode===&#x27;included22&#x27;?estimateImportVat(revenue,taxMode):taxMode===&#x27;included&#x27;?revenue*taxRate/(100+taxRate):taxMode===&#x27;manual&#x27;?simpleNumber(state.manualTax,&#x27;整单税费&#x27;):0;
   const platform=revenue-commission-shipping-electronic-bank-organization-tax,withdraw=Math.max(0,platform)*ratio(&#x27;withdrawRate&#x27;,&#x27;提现费率&#x27;),funding=(cost+domestic+orderFee)*simpleNumber(state.days??0,&#x27;垫资天数&#x27;)/365*simpleNumber(state.annual??0,&#x27;年资金成本率&#x27;)/100;
   const profit=platform-withdraw-cost-domestic-orderFee-ads-after-funding;
   return {ok:true,label,boxes,revenue,cost,shipping,electronic,logistics:shipping+electronic,commission,commissionLines,ads,after,bank,organization,withdraw,domestic,orderFee,tax,funding,feesKnown,profit:feesKnown?profit:null,balance:revenue-cost-shipping-electronic,volumeUnknown:boxes.some(b=&gt;b.volumeUnknown)};
@@ -2455,7 +2468,7 @@ function renderPacking(){
  if(!simpleInitialized){simpleState=simpleDefaults();simpleInitialized=true;}
  const fxChanged=syncSimpleFx();
  $(&#x27;[data-simple-items]&#x27;).innerHTML=simpleState.items.map((item,i)=&gt;`&lt;tr&gt;&lt;td&gt;${escaped(item.name||&#x27;商品&#x27;+(i+1))}&lt;/td&gt;${[[&#x27;price&#x27;,&#x27;售价&#x27;],[&#x27;cost&#x27;,&#x27;成本&#x27;],[&#x27;weight&#x27;,&#x27;毛重&#x27;]].map(([k,label])=&gt;`&lt;td&gt;${simpleInput(`data-simple-row=&quot;${i}&quot; data-simple-key=&quot;${k}&quot; aria-label=&quot;商品${i+1}${label}&quot;`,item[k])}&lt;/td&gt;`).join(&#x27;&#x27;)}&lt;td&gt;&lt;button type=&quot;button&quot; data-simple-copy=&quot;${i}&quot;&gt;复制&lt;/button&gt; &lt;button type=&quot;button&quot; data-simple-remove=&quot;${i}&quot;&gt;删除&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
- $(&#x27;[data-simple-settings]&#x27;).innerHTML=simpleFields.map(([k,label])=&gt;`&lt;label&gt;&lt;span&gt;${label}&lt;/span&gt;${simpleInput(`data-simple-setting=&quot;${k}&quot;`,k.startsWith(&#x27;rate&#x27;)?simpleState.rates?.[+k.slice(-1)]:simpleState[k])}&lt;/label&gt;`).join(&#x27;&#x27;)+`&lt;label&gt;&lt;span&gt;税务情景&lt;/span&gt;&lt;select data-simple-setting=&quot;taxMode&quot;&gt;${[[&#x27;none&#x27;,&#x27;未纳入新增税&#x27;],[&#x27;included&#x27;,&#x27;假设售价含税&#x27;],[&#x27;extra&#x27;,&#x27;假设买家额外付税&#x27;],[&#x27;manual&#x27;,&#x27;整单税费人工录入&#x27;]].map(([v,l])=&gt;`&lt;option value=&quot;${v}&quot; ${simpleState.taxMode===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${l}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`;
+ $(&#x27;[data-simple-settings]&#x27;).innerHTML=simpleFields.map(([k,label])=&gt;`&lt;label&gt;&lt;span&gt;${label}&lt;/span&gt;${simpleInput(`data-simple-setting=&quot;${k}&quot;`,k.startsWith(&#x27;rate&#x27;)?simpleState.rates?.[+k.slice(-1)]:simpleState[k])}&lt;/label&gt;`).join(&#x27;&#x27;)+`&lt;label&gt;&lt;span&gt;税务情景&lt;/span&gt;&lt;select data-simple-setting=&quot;taxMode&quot;&gt;${[[&#x27;none&#x27;,&#x27;未纳入新增税&#x27;],[&#x27;included22&#x27;,&#x27;2027进口VAT 22%（含税）&#x27;],[&#x27;included&#x27;,&#x27;假设售价含税（自填税率）&#x27;],[&#x27;extra&#x27;,&#x27;假设买家额外付税&#x27;],[&#x27;manual&#x27;,&#x27;整单税费人工录入&#x27;]].map(([v,l])=&gt;`&lt;option value=&quot;${v}&quot; ${simpleState.taxMode===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${l}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;&lt;/label&gt;`;
  $(&#x27;[data-simple-item-rates]&#x27;).innerHTML=simpleState.items.map((item,i)=&gt;`&lt;label&gt;&lt;span&gt;${escaped(item.name||&#x27;商品&#x27;+(i+1))}佣金：留空沿用上方&lt;/span&gt;&lt;div class=&quot;oq-pack-rates&quot;&gt;${[0,1,2].map(t=&gt;simpleInput(`data-simple-item-rate=&quot;${i}&quot; data-simple-tier=&quot;${t}&quot; aria-label=&quot;商品${i+1}第${t+1}档佣金&quot;`,item.rates?.[t])).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/label&gt;`).join(&#x27;&#x27;);
  renderSimpleFeeSummary();
  if(fxChanged&amp;&amp;simpleCalculated)calculateSimplePacking();
